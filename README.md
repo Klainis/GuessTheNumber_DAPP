@@ -1,83 +1,137 @@
-# 🏗 Scaffold-ETH 2
+# Guess The Number
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+## О проекте
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+Guess The Number — децентрализованная игра на блокчейне Ethereum, в которой участники пытаются угадать число от 1 до 100, загаданное организатором раунда.
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+Игра использует смарт-контракт для управления раундами, регистрации догадок, проверки ответов и формирования таблицы рейтинга.
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+## Основные возможности
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+- Подключение криптовалютного кошелька через MetaMask.
+- Создание и запуск игровых раундов организатором.
+- Автоматическая генерация криптографической соли.
+- Защита загаданного числа с помощью хеширования (Commit-Reveal).
+- Отправка одной догадки от каждого участника за раунд.
+- Проверка правильности ответов после раскрытия числа.
+- Подсчёт побед участников.
+- Таблица рейтинга с количеством правильных ответов.
+- Разделение возможностей организатора и обычных игроков.
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+## Правила игры
 
-## Requirements
+1. Организатор выбирает целое число от 1 до 100.
+2. Приложение генерирует случайную соль и вычисляет хеш загаданного числа.
+3. Организатор запускает раунд, отправляя хеш в смарт-контракт.
+4. Участники подключают кошельки и отправляют свои догадки.
+5. Каждый участник может сделать только одну догадку за раунд.
+6. После завершения приёма догадок организатор раскрывает число и соль.
+7. Смарт-контракт проверяет соответствие раскрытых данных первоначальному хешу.
+8. Правильные ответы засчитываются, а таблица рейтинга обновляется.
 
-Before you begin, you need to install the following tools:
+Организатор не может участвовать в угадывании числа.
 
-- [Node (>= v22.13.0)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+## Используемые технологии
 
-## Quickstart
+| Технология | Назначение |
+|---|---|
+| Solidity | Разработка смарт-контракта |
+| Hardhat | Компиляция, тестирование и развёртывание контракта |
+| Next.js | Разработка пользовательского интерфейса |
+| React | Создание интерактивных компонентов |
+| TypeScript | Типизация приложения |
+| Wagmi | Взаимодействие с Ethereum |
+| Viem | Работа с блокчейн-данными и хешированием |
+| RainbowKit | Подключение криптовалютного кошелька |
+| Tailwind CSS | Стилизация интерфейса |
 
-To get started with Scaffold-ETH 2, follow the steps below:
+## Структура проекта
 
-1. Install dependencies if it was skipped in CLI:
-
+```text
+packages/
+├── hardhat/
+│   ├── contracts/
+│   │   └── GuessTheNumber.sol
+│   ├── deploy/
+│   │   └── 00_deploy_guess_the_number.ts
+│   └── test/
+│       └── GuessTheNumber.ts
+│
+└── nextjs/
+    ├── app/
+    │   └── game/
+    │       └── page.tsx
+    ├── components/
+    ├── hooks/
+    ├── services/
+    └── utils/
 ```
-cd my-dapp-example
+
+## Запуск проекта
+
+### Требования
+
+- Node.js версии 22.13.0 или выше.
+- Yarn.
+- Git.
+
+### Установка зависимостей
+
+```bash
+git clone https://github.com/Klainis/GuessTheNumber_DAPP.git
+cd GuessTheNumber_DAPP
 yarn install
 ```
 
-2. Run a local network in the first terminal:
+### Запуск локального блокчейна
 
-```
+В первом терминале:
+
+```bash
 yarn chain
 ```
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
+### Развёртывание смарт-контракта
 
-3. On a second terminal, deploy the test contract:
+Во втором терминале:
 
-```
+```bash
 yarn deploy
 ```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+### Запуск пользовательского интерфейса
 
-4. On a third terminal, start your NextJS app:
+В третьем терминале:
 
-```
+```bash
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+После запуска приложение будет доступно по адресу:
 
-Run smart contract test with `yarn hardhat:test`
+```text
+http://localhost:3000/game
+```
 
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+## Тестирование
 
+Для запуска тестов смарт-контракта используется команда:
 
-## Documentation
+```bash
+yarn hardhat:test
+```
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
+## Смарт-контракт
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+Основная игровая логика реализована в `GuessTheNumber.sol`.
 
-## Contributing to Scaffold-ETH 2
+Контракт отвечает за:
 
-We welcome contributions to Scaffold-ETH 2!
+- Управление игровыми раундами.
+- Хранение хеша загаданного числа.
+- Регистрацию догадок участников.
+- Проверку раскрытого числа.
+- Подсчёт побед.
+- Предоставление данных таблицы рейтинга.
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+**Репозиторий проекта:** https://github.com/Klainis/GuessTheNumber_DAPP
