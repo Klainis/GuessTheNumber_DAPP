@@ -14,6 +14,10 @@ contract GuessTheNumber {
     mapping(uint256 => mapping(address => uint256)) private guesses;
     mapping(uint256 => mapping(address => bool)) public hasGuessed;
 
+    mapping(address => uint256) public wins;
+    address[] private leaderboardPlayers;
+    mapping(address => bool) private isRegistered;
+
     event RoundStarted(uint256 indexed roundId, bytes32 commitment);
     event GuessMade(uint256 indexed roundId, address indexed player, uint256 guess);
     event NumberRevealed(uint256 indexed roundId, uint256 number);
@@ -27,7 +31,6 @@ contract GuessTheNumber {
         owner = msg.sender;
     }
 
-    //write func
     function startRound(bytes32 _commitment) external onlyOwner {
         require(!roundActive, "Round already active");
         require(_commitment != bytes32(0), "Empty commitment");
@@ -51,6 +54,11 @@ contract GuessTheNumber {
         hasGuessed[roundId][msg.sender] = true;
         totalGuesses++;
 
+        if (!isRegistered[msg.sender]) {
+            isRegistered[msg.sender] = true;
+            leaderboardPlayers.push(msg.sender);
+        }
+
         emit GuessMade(roundId, msg.sender, _guess);
     }
 
@@ -65,10 +73,16 @@ contract GuessTheNumber {
         roundActive = false;
         revealed = true;
 
+        for (uint256 i = 0; i < leaderboardPlayers.length; i++) {
+            address player = leaderboardPlayers[i];
+            if (hasGuessed[roundId][player] && guesses[roundId][player] == _number) {
+                wins[player]++;
+            }
+        }
+
         emit NumberRevealed(roundId, _number);
     }
 
-    // read func
     function getRoundInfo()
         external
         view
@@ -93,5 +107,20 @@ contract GuessTheNumber {
 
     function getGuess(address _player) external view returns (uint256) {
         return guesses[roundId][_player];
+    }
+
+    function getLeaderboard()
+        external
+        view
+        returns (address[] memory players, uint256[] memory playerWins)
+    {
+        uint256 length = leaderboardPlayers.length;
+        players = new address[](length);
+        playerWins = new uint256[](length);
+
+        for (uint256 i = 0; i < length; i++) {
+            players[i] = leaderboardPlayers[i];
+            playerWins[i] = wins[leaderboardPlayers[i]];
+        }
     }
 }
