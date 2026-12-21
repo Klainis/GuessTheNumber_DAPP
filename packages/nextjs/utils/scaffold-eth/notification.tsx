@@ -54,7 +54,14 @@ const Notification = ({
         }`}
       >
         <div className="leading-[0] self-center">{icon ? icon : ENUM_STATUSES[status]}</div>
-        <div className={`overflow-x-hidden break-words whitespace-pre-line ${icon ? "mt-1" : ""}`}>{content}</div>
+        {/* <div className={`overflow-x-hidden break-words whitespace-pre-line ${icon ? "mt-1" : ""}`}>{content}</div> */}
+        <div
+          className={`overflow-x-hidden break-words whitespace-pre-line ${
+            icon ? "mt-1" : ""
+          } ${status === "success" ? "text-green-400" : ""}`}
+        >
+          {content}
+        </div>
 
         <button
           type="button"

@@ -10,10 +10,13 @@ import { notification } from "~~/utils/scaffold-eth";
 const SAVED_SECRET_KEY = "guessTheNumberSecret";
 const SAVED_SALT_KEY = "guessTheNumberSalt";
 
-const panelClass = "rounded-[22px] border border-[#2d3955] bg-[#181f33] p-6 text-[#f1f4fe] shadow-[0_18px_50px_rgba(0,0,0,0.18)]";
+const panelClass =
+  "rounded-[22px] border border-[#2d3955] bg-[#181f33] p-6 text-[#f1f4fe] shadow-[0_18px_50px_rgba(0,0,0,0.18)]";
 const mutedClass = "text-[#aab6d0]";
-const inputClass = "h-[50px] w-full rounded-[11px] border border-[#364361] bg-[#141d30] px-[14px] text-[15px] text-[#f1f4fe] outline-none transition placeholder:text-[#9eaac5] focus:border-[#7189d4] focus:ring-2 focus:ring-[#7189d4]/20 disabled:cursor-not-allowed disabled:opacity-50";
-const buttonClass = "inline-flex min-h-[44px] items-center justify-center rounded-[11px] px-5 text-[14px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45";
+const inputClass =
+  "h-[50px] w-full rounded-[11px] border border-[#364361] bg-[#141d30] px-[14px] text-[15px] text-[#f1f4fe] outline-none transition placeholder:text-[#9eaac5] focus:border-[#7189d4] focus:ring-2 focus:ring-[#7189d4]/20 disabled:cursor-not-allowed disabled:opacity-50";
+const buttonClass =
+  "inline-flex min-h-[44px] items-center justify-center rounded-[11px] px-5 text-[14px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45";
 
 export default function GamePage() {
   const { address, isConnected } = useAccount();
@@ -173,7 +176,7 @@ export default function GamePage() {
           <div className="mb-[18px] flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Состояние раунда</h2>
             <div className="flex items-center gap-2 text-[13px]">
-              <span className={mutedClass}>Статус:</span>
+              <span className={mutedClass}>Статус раунда:</span>
               <span className={`rounded-full border px-[11px] py-[6px] font-semibold ${statusClass}`}>{status}</span>
             </div>
           </div>
@@ -189,7 +192,9 @@ export default function GamePage() {
             </div>
             <div className="rounded-xl border border-[#3b4b7c] bg-[#222d4e] px-[15px] py-[13px] text-[#c2ccff]">
               <p className="mb-1 text-[13px] font-medium">Загаданное число:</p>
-              <p className="text-[30px] font-semibold leading-[35px] tracking-[-0.03em]">{revealed ? secretNumber.toString() : "—"}</p>
+              <p className="text-[30px] font-semibold leading-[35px] tracking-[-0.03em]">
+                {revealed ? secretNumber.toString() : "—"}
+              </p>
             </div>
           </div>
 
@@ -267,7 +272,7 @@ export default function GamePage() {
               disabled={active || isPending}
             />
             <p className={`mb-4 mt-3 text-[13px] leading-5 ${mutedClass}`}>
-              Соль генерируется автоматически и сохраняется в браузере. Она понадобится для раскрытия числа.
+              Соль генерируется автоматически и сохраняется в браузере.
             </p>
             <div className="flex flex-wrap gap-3">
               <button
@@ -288,35 +293,35 @@ export default function GamePage() {
           </section>
         )}
 
-        {revealed && (
-          <section className={`${panelClass} mb-8 w-full`}>
-            <h2 className="mb-5 text-[22px] font-semibold tracking-[-0.02em]">Таблица рейтинга</h2>
-            {ranking.length === 0 ? (
-              <p className={`text-sm ${mutedClass}`}>Пока нет игроков в рейтинге.</p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
-                  <thead>
-                    <tr className={`border-b border-[#2d3955] text-[13px] ${mutedClass}`}>
-                      <th className="pb-3 pr-3 font-medium">Место</th>
-                      <th className="pb-3 pr-3 font-medium">Игрок</th>
-                      <th className="pb-3 text-right font-medium">Правильных ответов</th>
+        <section className={`${panelClass} mb-8 w-full`}>
+          <h2 className="mb-5 text-[22px] font-semibold tracking-[-0.02em]">Таблица рейтинга</h2>
+          {ranking.length === 0 ? (
+            <p className={`text-sm ${mutedClass}`}>Пока нет игроков в рейтинге.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
+                <thead>
+                  <tr className={`border-b border-[#2d3955] text-[13px] ${mutedClass}`}>
+                    <th className="pb-3 pr-3 font-medium">Место</th>
+                    <th className="pb-3 pr-3 font-medium">Игрок</th>
+                    <th className="pb-3 text-right font-medium">Правильных ответов</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ranking.map((item, index) => (
+                    <tr key={item.player} className="border-b border-[#2d3955]/70 last:border-0">
+                      <td className="py-3 pr-3 font-semibold text-[#c2ccff]">{index + 1}</td>
+                      <td className="py-3 pr-3">
+                        <Address address={item.player} />
+                      </td>
+                      <td className="py-3 text-right font-semibold">{item.wins.toString()}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {ranking.map((item, index) => (
-                      <tr key={item.player} className="border-b border-[#2d3955]/70 last:border-0">
-                        <td className="py-3 pr-3 font-semibold text-[#c2ccff]">{index + 1}</td>
-                        <td className="py-3 pr-3"><Address address={item.player} /></td>
-                        <td className="py-3 text-right font-semibold">{item.wins.toString()}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-        )}
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );
