@@ -8,16 +8,16 @@ describe("GuessTheNumber", function () {
   let player: any;
 
   const SECRET = 42n;
-  const SALT = ethers.id("my-secret-salt"); // любая строка -> bytes32
-  // хеш считается так же, как в контракте: keccak256(abi.encodePacked(number, salt))
+  const SALT = ethers.id("my-secret-salt");
+
   const COMMITMENT = ethers.solidityPackedKeccak256(["uint256", "bytes32"], [SECRET, SALT]);
 
   beforeEach(async () => {
     [, player] = await ethers.getSigners();
-    game = await ethers.deployContract("GuessTheNumber"); // конструктор без аргументов
+    game = await ethers.deployContract("GuessTheNumber");
   });
 
-  // 1. Тест write-функции
+  // Test 1: write
   it("makeGuess сохраняет догадку игрока", async () => {
     await game.startRound(COMMITMENT);
     await game.connect(player).makeGuess(42);
@@ -27,21 +27,21 @@ describe("GuessTheNumber", function () {
     expect(await game.totalGuesses()).to.equal(1n);
   });
 
-  // 2. Тест события
+  // Test 2: events
   it("makeGuess эмитит событие GuessMade", async () => {
     await game.startRound(COMMITMENT);
 
     await expect(game.connect(player).makeGuess(42)).to.emit(game, "GuessMade").withArgs(1n, player.address, 42n);
   });
 
-  // 3. Тест require (ошибочный сценарий)
-  it("не даёт сделать догадку вне диапазона 1-100", async () => {
+  // Test 3: require
+  it("не даёт сделать догадку вне диапазона", async () => {
     await game.startRound(COMMITMENT);
 
     await expect(game.connect(player).makeGuess(101)).to.be.revertedWith("Guess must be 1-100");
   });
 
-  // Дополнительные тесты (по желанию)
+  // Another tests
   it("только владелец может запускать раунд", async () => {
     await expect(game.connect(player).startRound(COMMITMENT)).to.be.revertedWith("Only owner");
   });
