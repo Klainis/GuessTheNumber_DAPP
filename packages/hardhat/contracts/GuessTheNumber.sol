@@ -18,6 +18,8 @@ contract GuessTheNumber {
     address[] private leaderboardPlayers;
     mapping(address => bool) private isRegistered;
 
+    mapping(uint256 => address[]) private roundPlayers;
+
     event RoundStarted(uint256 indexed roundId, bytes32 commitment);
     event GuessMade(uint256 indexed roundId, address indexed player, uint256 guess);
     event NumberRevealed(uint256 indexed roundId, uint256 number);
@@ -56,7 +58,7 @@ contract GuessTheNumber {
 
         if (!isRegistered[msg.sender]) {
             isRegistered[msg.sender] = true;
-            leaderboardPlayers.push(msg.sender);
+            roundPlayers[roundId].push(msg.sender);
         }
 
         emit GuessMade(roundId, msg.sender, _guess);
@@ -73,9 +75,14 @@ contract GuessTheNumber {
         roundActive = false;
         revealed = true;
 
-        for (uint256 i = 0; i < leaderboardPlayers.length; i++) {
-            address player = leaderboardPlayers[i];
-            if (hasGuessed[roundId][player] && guesses[roundId][player] == _number) {
+        address[] storage players = roundPlayers[roundId];
+
+        for (uint256 i = 0; i < players.length; i++) {
+            address player = players[i];
+
+            leaderboardPlayers.push(player);
+
+            if (guesses[roundId][player] == _number) {
                 wins[player]++;
             }
         }

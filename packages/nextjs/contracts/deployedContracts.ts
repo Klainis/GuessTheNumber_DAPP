@@ -111,6 +111,24 @@ const deployedContracts = {
         },
         {
           inputs: [],
+          name: "getLeaderboard",
+          outputs: [
+            {
+              internalType: "address[]",
+              name: "players",
+              type: "address[]",
+            },
+            {
+              internalType: "uint256[]",
+              name: "playerWins",
+              type: "uint256[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
           name: "getRoundInfo",
           outputs: [
             {
@@ -302,6 +320,25 @@ const deployedContracts = {
         {
           inputs: [],
           name: "totalGuesses",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "",
+              type: "address",
+            },
+          ],
+          name: "wins",
           outputs: [
             {
               internalType: "uint256",

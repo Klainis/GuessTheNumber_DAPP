@@ -77,10 +77,17 @@ export default function GamePage() {
 
   const handleReveal = async () => {
     const n = Number(secret);
-    if (!Number.isInteger(n) || n < 1 || n > 100 || !/^0x[0-9a-fA-F]{64}$/.test(salt)) {
-      notification.error("Для раскрытия нужны исходное число и соль");
+
+    if (!Number.isInteger(n) || n < 1 || n > 100) {
+      notification.error("Введите загаданное число от 1 до 100");
       return;
     }
+
+    if (!/^0x[0-9a-fA-F]{64}$/.test(salt)) {
+      notification.error("Соль должна содержать 32 байта (0x + 64 символа)");
+      return;
+    }
+
     try {
       await writeContractAsync({
         functionName: "revealNumber",
@@ -166,7 +173,9 @@ export default function GamePage() {
       <div className="card bg-base-100 shadow-xl w-full max-w-2xl p-6 mb-10">
         <h2 className="text-2xl font-semibold mb-4">Таблица рейтинга</h2>
         {ranking.length === 0 ? (
-          <p className="text-sm opacity-70">Пока нет игроков в рейтинге. Он появится после первых догадок и раскрытия раунда.</p>
+          <p className="text-sm opacity-70">
+            Пока нет игроков в рейтинге. Он появится после первых догадок и раскрытия раунда.
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="table w-full">
@@ -181,7 +190,9 @@ export default function GamePage() {
                 {ranking.map((item, index) => (
                   <tr key={item.player}>
                     <td>{index + 1}</td>
-                    <td><Address address={item.player} /></td>
+                    <td>
+                      <Address address={item.player} />
+                    </td>
                     <td className="text-right">{item.wins.toString()}</td>
                   </tr>
                 ))}
