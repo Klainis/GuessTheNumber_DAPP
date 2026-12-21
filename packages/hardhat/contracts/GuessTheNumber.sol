@@ -48,6 +48,7 @@ contract GuessTheNumber {
     }
 
     function makeGuess(uint256 _guess) external {
+        require(msg.sender != owner, "Organizer cannot guess");
         require(roundActive, "No active round");
         require(_guess >= 1 && _guess <= 100, "Guess must be 1-100");
         require(!hasGuessed[roundId][msg.sender], "Already guessed");
